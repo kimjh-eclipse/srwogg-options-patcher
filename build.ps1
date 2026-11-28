@@ -1,4 +1,4 @@
-﻿param(
+param(
     [string]$PackPath = (Join-Path $PSScriptRoot 'data\OGG_options.bin'),
     [string]$OutputDirectory = (Join-Path $PSScriptRoot 'dist')
 )
