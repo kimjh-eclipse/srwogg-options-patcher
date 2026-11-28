@@ -14,16 +14,19 @@ def extend(old,content,speakers):
  for i,d in enumerate(descriptors):
   if d[0]==1 and d[2]<len(rs):funcs[d[2]]=i
  def function_at(i):return max(x for x in funcs if x<=i)
- pre=next(i for i,r in enumerate(rs) if r[0]==0xca)
- post=next(i for i,r in enumerate(rs) if r[0]==0xa1 and r[2]!=0xffffffff)
- # The report callback is the one-time scene2 function containing old dialogue.
- report=next(start for start in sorted(funcs) if any(r[0]==0x79 and r[2:4]==[0x10018,2] for r in rs[start:start+4]) and any(r[0]==0x30 for r in rs[start:next((j for j in sorted(funcs) if j>start),len(rs))]))
- mid=next(i for i in range(report,len(rs)) if rs[i][0]==0x7b)
- assert function_at(pre)!=function_at(post)!=report
+ points={}
+ if content.get('pre'):
+  points['pre']=next(i for i,r in enumerate(rs) if r[0]==0xca)
+ if content.get('tactical'):
+  # A tactical insert uses the report callback. Post-only scripts may not have it.
+  report=next(start for start in sorted(funcs) if any(r[0]==0x79 and r[2:4]==[0x10018,2] for r in rs[start:start+4]) and any(r[0]==0x30 for r in rs[start:next((j for j in sorted(funcs) if j>start),len(rs))]))
+  points['tactical']=next(i for i in range(report,len(rs)) if rs[i][0]==0x7b)
+ if content.get('post'):
+  points['post']=next(i for i,r in enumerate(rs) if r[0]==0xa1 and r[2]!=0xffffffff)
+ assert len(set(function_at(point) for point in points.values()))==len(points)
  template=next(r.copy() for r in rs if r[0]==0x30 and r[13]==0x100a8 and r[3]==NONE)
  strings=[];messages=[];blocks={};notes={}
- for phase,point in [('pre',pre),('tactical',mid),('post',post)]:
-  if not content.get(phase):continue
+ for phase,point in points.items():
   added=[];gates=[]
   if phase=='pre':added.append(command(0xaf,60,0x10012))
   for kind,lines in content[phase]:
