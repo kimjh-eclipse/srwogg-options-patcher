@@ -1,16 +1,10 @@
 {
-  "version": "v20261121.1",
+  "version": "v20261129",
   "file": "OGG_options.bin",
-  "sha256": "37c85f09b8e0f92fea9267890b95e876c336cd388ab19180858b7911b61317eb",
-  "bytes": 12126351,
+  "sha256": "65a219251aa2653fa209bf5fa429f2e37fca3873f65519ac78a0b9be83607089",
+  "bytes": 4837144,
   "options": 13,
   "profiles": 8192,
-  "format_version": 2,
-  "prerelease": false,
-  "distribution": "zip-only",
-  "release_zip_sha256": "7d13f8d38bb0dffb078021cccab717621a57ee41a8952001a8ec0dbe716aad79",
-  "civil_war_requires_options": [
-    1,
-    12
-  ]
+  "format_version": 1,
+  "release_zip_sha256": "a597a5d21e3cea279240719af3c262f1ebb8606554d3faf6e7e51870ba781b55"
 }
