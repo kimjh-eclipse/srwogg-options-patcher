@@ -1,0 +1,229 @@
+{
+  "passed": true,
+  "pack_sha256": "e67ab9165fcd1504b2481db5de385de616e97a8e88740b2c86dbbe31373b3fde",
+  "animations": {
+    "native_resolver": "0x18FB80",
+    "verified_weapon_routes": 24,
+    "builtin_assets": [
+      3101,
+      3102,
+      3103
+    ],
+    "sword_assets": [
+      1926,
+      1927,
+      1928,
+      1929,
+      1930
+    ],
+    "original_wrong_routes_reproduced": true,
+    "unrelated_banks_preserved": true,
+    "option_off_original": true,
+    "cases": [
+      {
+        "unit": 1177,
+        "weapon": 2661,
+        "motion": 0,
+        "asset": 1926
+      },
+      {
+        "unit": 1177,
+        "weapon": 2662,
+        "motion": 1,
+        "asset": 1927
+      },
+      {
+        "unit": 1177,
+        "weapon": 2663,
+        "motion": 2,
+        "asset": 1928
+      },
+      {
+        "unit": 1177,
+        "weapon": 2664,
+        "motion": 3,
+        "asset": 1929
+      },
+      {
+        "unit": 1177,
+        "weapon": 2665,
+        "motion": 4,
+        "asset": 1930
+      },
+      {
+        "unit": 1177,
+        "weapon": 2666,
+        "motion": 5,
+        "asset": 3101
+      },
+      {
+        "unit": 1177,
+        "weapon": 2667,
+        "motion": 6,
+        "asset": 3102
+      },
+      {
+        "unit": 1177,
+        "weapon": 2668,
+        "motion": 7,
+        "asset": 3103
+      },
+      {
+        "unit": 1178,
+        "weapon": 2661,
+        "motion": 0,
+        "asset": 1926
+      },
+      {
+        "unit": 1178,
+        "weapon": 2662,
+        "motion": 1,
+        "asset": 1927
+      },
+      {
+        "unit": 1178,
+        "weapon": 2663,
+        "motion": 2,
+        "asset": 1928
+      },
+      {
+        "unit": 1178,
+        "weapon": 2664,
+        "motion": 3,
+        "asset": 1929
+      },
+      {
+        "unit": 1178,
+        "weapon": 2665,
+        "motion": 4,
+        "asset": 1930
+      },
+      {
+        "unit": 1178,
+        "weapon": 2666,
+        "motion": 5,
+        "asset": 3101
+      },
+      {
+        "unit": 1178,
+        "weapon": 2667,
+        "motion": 6,
+        "asset": 3102
+      },
+      {
+        "unit": 1178,
+        "weapon": 2668,
+        "motion": 7,
+        "asset": 3103
+      },
+      {
+        "unit": 1347,
+        "weapon": 3280,
+        "motion": 0,
+        "asset": 1926
+      },
+      {
+        "unit": 1347,
+        "weapon": 3281,
+        "motion": 1,
+        "asset": 1927
+      },
+      {
+        "unit": 1347,
+        "weapon": 3282,
+        "motion": 2,
+        "asset": 1928
+      },
+      {
+        "unit": 1347,
+        "weapon": 3283,
+        "motion": 3,
+        "asset": 1929
+      },
+      {
+        "unit": 1347,
+        "weapon": 3284,
+        "motion": 4,
+        "asset": 1930
+      },
+      {
+        "unit": 1347,
+        "weapon": 2666,
+        "motion": 5,
+        "asset": 3101
+      },
+      {
+        "unit": 1347,
+        "weapon": 2667,
+        "motion": 6,
+        "asset": 3102
+      },
+      {
+        "unit": 1347,
+        "weapon": 2668,
+        "motion": 7,
+        "asset": 3103
+      }
+    ]
+  },
+  "routes": [
+    {
+      "mask": 0,
+      "final_number": 36,
+      "civil": false,
+      "regional": false
+    },
+    {
+      "mask": 4096,
+      "final_number": 41,
+      "civil": false,
+      "regional": false
+    },
+    {
+      "mask": 2048,
+      "final_number": 41,
+      "civil": false,
+      "regional": true
+    },
+    {
+      "mask": 6144,
+      "final_number": 46,
+      "civil": false,
+      "regional": true
+    },
+    {
+      "mask": 1,
+      "final_number": 36,
+      "civil": false,
+      "regional": false
+    },
+    {
+      "mask": 4097,
+      "final_number": 41,
+      "civil": false,
+      "regional": false
+    },
+    {
+      "mask": 2049,
+      "final_number": 48,
+      "civil": true,
+      "regional": true
+    },
+    {
+      "mask": 6145,
+      "final_number": 53,
+      "civil": true,
+      "regional": true
+    }
+  ],
+  "preservation": {
+    "master_cases": 20,
+    "unrelated_master_tables_exact": true,
+    "SP_skills_explanations_names_preserved": true,
+    "voice_resource_count": 25,
+    "voice_rows": 3843,
+    "unique_voice_subtitles": 2388,
+    "existing_audio_and_subtitle_bytes_preserved": true
+  },
+  "live_playthrough": false
+}
