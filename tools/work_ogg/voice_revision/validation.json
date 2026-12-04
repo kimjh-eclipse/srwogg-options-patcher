@@ -1,0 +1,27 @@
+{
+  "script_variants": 40,
+  "masked_string_checks": 9041,
+  "representative_masks": [
+    0,
+    1,
+    4,
+    128,
+    512,
+    2048,
+    2049,
+    4096,
+    4097,
+    6144,
+    8191
+  ],
+  "commands_and_history_equal": true,
+  "base_and_options_preserved": true,
+  "older_profiles": 71958,
+  "passed": true,
+  "version": "v20261204.1",
+  "pack_sha256": "1a93f6af34205d0d914ddb78371224c13f544d663358060f2578138b7f7f16e7",
+  "pack_size": 6123612,
+  "rewritten": 1000,
+  "authored_placements": 1079,
+  "live_playthrough": false
+}
