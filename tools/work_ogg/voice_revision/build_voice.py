@@ -17,9 +17,19 @@ from layout import PROTECTED, format_text
 from logo import rebuild, encode
 from pack_io import Pack, Image
 
-VERSION = 'v20261204.1'
+SCENE_REVISION = '--scene-fixes' in sys.argv
+VERSION = 'v20261204.3' if SCENE_REVISION else 'v20261204.1'
 DIST = ROOT / ('release_' + VERSION)
+AUDIT = DIST if SCENE_REVISION else HERE
 BASE = ROOT / 'release_v20261204/patcher/OGG_options.bin'
+SCENE_LINES = {
+    803: '린? 여긴 웬일이야? 설마 날 보러 온 건 아닐 테고.',
+    804: '물론 아니지. 네 기체 기록은 봤다. 그 출력으로 용케 돌아왔더군.',
+    805: '역시 봤구나. 그럼 다음엔 네가 뭐라 하기 전에 좀 얌전히 몰아 볼까.',
+    815: '……젠가인가. 소피아는 무사한가? 길을 열어 준 뒤로는…… 기억이 없다.',
+    817: '……무사하다고. 그래, 그 말부터 듣고 싶었다.',
+    819: '알았다. 검을 거두마. 이 길은 나도 지키겠다.',
+}
 MASKS = [0, 1, 4, 128, 512, 2048, 2049, 4096, 4097, 6144, 8191]
 
 # Keep short phrases together where a break would sound like a pause in
@@ -53,6 +63,8 @@ def editorial_work():
             assert int(number) not in drafts
             drafts[int(number)] = body
     assert set(drafts) == set(range(1, 1001)) and len(ledger) == 1000
+    if SCENE_REVISION:
+        drafts.update(SCENE_LINES)
     edits, audit, errors = {}, [], []
     for number, entry in enumerate(ledger, 1):
         prior = [normalize(text) for text in entry['after']]
@@ -187,6 +199,15 @@ def compose(before, edits):
     assert seen == set(sizes)
     new.legacy.update(old.profiles)
     new.profiles = catalog(new)
+    if SCENE_REVISION:
+        for revision in ('v20261204.1', 'v20261204.2'):
+            previous_pack = ROOT / f'release_{revision}/patcher/OGG_options.bin'
+            if not previous_pack.is_file():
+                continue
+            previous = Pack(previous_pack)
+            for digest, mask in previous.profiles.items():
+                assert digest not in new.profiles or new.profiles[digest] == mask
+            new.legacy.update(previous.profiles)
     assert len(new.legacy) < 131072
     assert old.options == new.options and old.source_sha == new.source_sha
     assert [(a, b) for a, b, _ in new.regions] == [(a, b) for a, b, _ in old.regions]
@@ -205,15 +226,15 @@ def main():
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     validation.update(passed=True, version=VERSION, pack_sha256=digest, pack_size=path.stat().st_size,
                       rewritten=len(audit), authored_placements=before['authored_instances'], live_playthrough=False)
-    save_json(HERE / 'validation.json', validation)
-    rows = [f'OG외전 {VERSION} 추가 대사 전면 교정', 'v20261204 → v20261204.1 | 1,000종 / 1,079곳', '추가 시나리오 스포일러 포함', '']
+    save_json(AUDIT / 'validation.json', validation)
+    rows = [f'OG외전 {VERSION} 추가 대사 전면 교정', f'v20261204 → {VERSION} | 1,000종 / 1,079곳', '추가 시나리오 스포일러 포함', '']
     for item in audit:
         locations = ', '.join(f"{loc['chapter_key']}:{loc['string_id']}" for loc in item['locations'])
         rows += [f"{item['number']:04d}. {locations}", '이전  ' + ' / '.join(item['before']), '수정']
         rows += ['  ' + line.replace('　', ' ') for line in item['after'].split('@')]
         rows.append('')
     (DIST / '추가대사_전수검토_스포일러.txt').write_text('\n'.join(rows), encoding='utf-8-sig')
-    save_json(HERE / 'full_review.json', audit)
+    save_json(AUDIT / 'full_review.json', audit)
     print(json.dumps(validation, ensure_ascii=False, indent=2), flush=True)
 
 
