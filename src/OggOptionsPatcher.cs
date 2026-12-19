@@ -11,7 +11,7 @@ using System.Windows.Forms;
 internal static class OggOptionsPatcher
 {
     const string ExpectedPackSha = "__PACK_SHA__";
-    const string Version = "v20261205";
+    const string Version = "v20261205.2";
     sealed class Region { public long Offset; public byte[] Original, Zero; }
     sealed class Edit { public long Offset; public byte[] Data; }
     sealed class ConditionalEdits { public int Require, Forbid; public List<Edit> Edits = new List<Edit>(); }
@@ -234,3 +234,4 @@ internal static class OggOptionsPatcher
         }
     }
 }
+
