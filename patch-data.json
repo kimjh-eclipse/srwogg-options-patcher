@@ -1,10 +1,10 @@
 {
-  "version": "v20261205.2",
+  "version": "v20261205.4",
   "file": "OGG_options.bin",
-  "sha256": "086ece8fa45851d811ef48553c6364a79f9590dde4956d036b4b8d73c9e7b9a2",
-  "bytes": 7776351,
+  "sha256": "017aa52d0640d660d71f1599489ea777cde8785e8641571503bc406de6608152",
+  "bytes": 8219846,
   "options": 13,
   "profiles": 8192,
   "format_version": 2,
-  "release_zip_sha256": "348358fd0c38c18f352580ebadc1ba3e7601301d63ad79ce1d2259900372178b"
+  "release_zip_sha256": "c39b7af7aeb79be5f472ce35573c3e0facd5f1785358a6353572cbe75df16142"
 }

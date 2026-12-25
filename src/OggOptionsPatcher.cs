@@ -11,7 +11,7 @@ using System.Windows.Forms;
 internal static class OggOptionsPatcher
 {
     const string ExpectedPackSha = "__PACK_SHA__";
-    const string Version = "v20261205.2";
+    const string Version = "v20261205.4";
     sealed class Region { public long Offset; public byte[] Original, Zero; }
     sealed class Edit { public long Offset; public byte[] Data; }
     sealed class ConditionalEdits { public int Require, Forbid; public List<Edit> Edits = new List<Edit>(); }
@@ -60,7 +60,7 @@ internal static class OggOptionsPatcher
             }
             int profiles=r.ReadInt32(); if(profiles!=(1<<count)) throw new InvalidDataException("조합 수 오류"); p.Profiles=new byte[profiles][];
             for(int i=0;i<profiles;i++) { if(r.ReadInt32()!=i) throw new InvalidDataException("조합 순서 오류"); p.Profiles[i]=ReadExact(r,32); p.Known.Add(Hex(p.Profiles[i]),i); }
-            p.Known[Hex(ReadExact(r,32))]=-1; int legacy=r.ReadInt32(); if(legacy<0 || legacy>131072) throw new InvalidDataException("이전 버전 오류");
+            p.Known[Hex(ReadExact(r,32))]=-1; int legacy=r.ReadInt32(); if(legacy<0 || legacy>262144) throw new InvalidDataException("이전 버전 오류");
             for(int i=0;i<legacy;i++) { string key=Hex(ReadExact(r,32)); int mask=r.ReadInt32(); p.Known[key]=mask; }
             if(r.BaseStream.Position!=r.BaseStream.Length) throw new InvalidDataException("패치 뒤에 잉여 데이터가 있습니다.");
         } return p;
@@ -79,8 +79,8 @@ internal static class OggOptionsPatcher
             if(Object.ReferenceEquals(data[i],p.Regions[i].Zero)) data[i]=(byte[])data[i].Clone(); Buffer.BlockCopy(e.Data,0,data[i],(int)(e.Offset-p.Regions[i].Offset),e.Data.Length); }
         return data;
     }
-    static string Fingerprint(Pack p,byte[][] data) {
-        using(MemoryStream m=new MemoryStream()) { using(BinaryWriter w=new BinaryWriter(m,Encoding.UTF8,true)) for(int i=0;i<data.Length;i++) { w.Write(p.Regions[i].Offset); w.Write(data[i].Length); w.Write(Sha(data[i])); } return Hex(Sha(m.ToArray())); }
+    static string Fingerprint(Pack p,byte[][] data, int skip = -1) {
+        using(MemoryStream m=new MemoryStream()) { using(BinaryWriter w=new BinaryWriter(m,Encoding.UTF8,true)) for(int i=0;i<data.Length;i++) { if(i==skip) continue; w.Write(p.Regions[i].Offset); w.Write(data[i].Length); w.Write(Sha(data[i])); } return Hex(Sha(m.ToArray())); }
     }
     static bool Equal(byte[] a,byte[] b) { if(a.Length!=b.Length) return false; for(int i=0;i<a.Length;i++) if(a[i]!=b[i]) return false; return true; }
     static void Update(HashAlgorithm h,byte[] b,int n) { h.TransformBlock(b,0,n,b,0); }
@@ -96,7 +96,13 @@ internal static class OggOptionsPatcher
             f.Position=pos; int got; while((got=f.Read(buffer,0,buffer.Length))>0) { Update(normal,buffer,got); Update(actual,buffer,got); }
             normal.TransformFinalBlock(new byte[0],0,0); actual.TransformFinalBlock(new byte[0],0,0);
             if(!Equal(normal.Hash,p.SourceHash)) throw new InvalidDataException("기준 한글판과 다른 ISO이거나, 관리 구간 밖이 수정된 파일입니다. ISO는 변경하지 않았습니다.");
-            string signature=Fingerprint(p,data); int mask; if(!p.Known.TryGetValue(signature,out mask)) { if(!allowPartial) throw new InvalidDataException("지원되지 않는 수정 조합입니다. ISO는 변경하지 않았습니다."); mask=-2; }
+            string signature=Fingerprint(p,data);
+            int legacyRegion=Find(p,0x28ff50,176);
+            int mask;
+            bool recognized=p.Known.TryGetValue(signature,out mask);
+            if(!recognized && Equal(data[legacyRegion],p.Regions[legacyRegion].Original))
+                recognized=p.Known.TryGetValue(Fingerprint(p,data,legacyRegion),out mask);
+            if(!recognized) { if(!allowPartial) throw new InvalidDataException("지원되지 않는 수정 조합입니다. ISO는 변경하지 않았습니다."); mask=-2; }
             return new Inspection { Actual=data, ActualHash=Hex(actual.Hash), Signature=signature, Mask=mask };
         }
     }
